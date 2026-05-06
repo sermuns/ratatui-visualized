@@ -1,4 +1,4 @@
-from janim.imports import np, Timeline, Rect, Group, DOWN, BLUE, WHITE
+from janim.imports import np, Timeline, Rect, Group, DOWN, BLUE, WHITE, TypstText
 
 
 class BubbleSort(Timeline):
@@ -7,6 +7,11 @@ class BubbleSort(Timeline):
         np.random.seed(123456)
         np.random.shuffle(heights)
         rects = [Rect(1, height, fill_alpha=0.5) for height in heights]
+
+        TypstText(R"""
+                  This is
+                  #raw(lang: "rust", "let fuck = fuck")
+                  """).show()
 
         group = Group(*rects)
         group.points.arrange(aligned_edge=DOWN)
@@ -42,6 +47,7 @@ class BubbleSort(Timeline):
                     rect2.anim.color.set(WHITE),
                     duration=0.15,
                 )
+
 
 class Fuc(Timeline):
     def construct(self):
